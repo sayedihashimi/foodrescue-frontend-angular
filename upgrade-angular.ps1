@@ -26,8 +26,8 @@ function Require-Command([string]$name) {
 
 function Exec([string]$cmd) {
   Write-Host "`n$cmd" -ForegroundColor Cyan
-  $p = Start-Process -FilePath "pwsh" -ArgumentList @("-NoProfile", "-Command", $cmd) -Wait -PassThru
-  if ($p.ExitCode -ne 0) { throw "Command failed with exit code $($p.ExitCode): $cmd" }
+  & pwsh -NoProfile -Command $cmd
+  if ($LASTEXITCODE -ne 0) { throw "Command failed with exit code $($LASTEXITCODE): $cmd" }
 }
 
 function Read-PackageJson() {
@@ -112,12 +112,12 @@ for ($m = $startMajor + 1; $m -le $TargetMajor; $m++) {
   Install-Deps
 
   # Update CLI + core to next major
-  Exec "npx ng update @angular/cli@^$m @angular/core@^$m"
+  Exec "npx ng update @angular/cli@^$m @angular/core@^$m --allow-dirty"
 
   if ($IncludeMaterial) {
     # Update Material to match (safe if not installed; ng update will error if missing)
     try {
-      Exec "npx ng update @angular/material@^$m"
+      Exec "npx ng update @angular/material@^$m --allow-dirty"
     } catch {
       Write-Host "Material update skipped/failed (maybe not installed): $($_.Exception.Message)" -ForegroundColor Yellow
     }
