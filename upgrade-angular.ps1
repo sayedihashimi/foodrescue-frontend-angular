@@ -98,6 +98,9 @@ if ($startMajor -ge $TargetMajor) {
   exit 0
 }
 
+# Ensure dependencies are installed so npx resolves ng from @angular/cli
+Install-Deps
+
 # First, let ng show available updates (helpful for logging)
 Exec "npx ng update"
 
