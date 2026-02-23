@@ -13,11 +13,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let data of this.salesHistory; let i = index">
-            <td>{{ data.productName }}</td>
-            <td>{{ data.quantity }}</td>
-            <td>{{ this.formatDate(data.timeStamp) }}</td>
-          </tr>
+          @for (data of this.salesHistory; track data; let i = $index) {
+            <tr>
+              <td>{{ data.productName }}</td>
+              <td>{{ data.quantity }}</td>
+              <td>{{ this.formatDate(data.timeStamp) }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </c-row>
@@ -39,11 +41,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let data of this.salesByLocation; let i = index">
-            <td>{{ data.location }}</td>
-            <td>{{ data.productName }}</td>
-            <td>{{ data.quantity }}</td>
-          </tr>
+          @for (data of this.salesByLocation; track data; let i = $index) {
+            <tr>
+              <td>{{ data.location }}</td>
+              <td>{{ data.productName }}</td>
+              <td>{{ data.quantity }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </c-row>
@@ -64,10 +68,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let data of this.salesByQuantity; let i = index">
-            <td>{{ data.productName }}</td>
-            <td>{{ data.quantity }}</td>
-          </tr>
+          @for (data of this.salesByQuantity; track data; let i = $index) {
+            <tr>
+              <td>{{ data.productName }}</td>
+              <td>{{ data.quantity }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </c-row>
@@ -90,12 +96,14 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let data of this.priceRange; let i = index">
-            <td>{{ data.productName }}</td>
-            <td>{{ data.minPrice }}</td>
-            <td>{{ data.maxPrice }}</td>
-            <td>{{ data.priceDifference }}</td>
-          </tr>
+          @for (data of this.priceRange; track data; let i = $index) {
+            <tr>
+              <td>{{ data.productName }}</td>
+              <td>{{ data.minPrice }}</td>
+              <td>{{ data.maxPrice }}</td>
+              <td>{{ data.priceDifference }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </c-row>

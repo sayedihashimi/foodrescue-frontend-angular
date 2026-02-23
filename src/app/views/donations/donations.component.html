@@ -6,7 +6,7 @@
       cButton
       color="primary"
       class="float-end"
-    >
+      >
       Add Admin
     </button>
   </c-card-header>
@@ -21,16 +21,18 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of this.users; let i = index">
-          <td>{{ data.username }}</td>
-          <td>{{ data.name }}</td>
-          <td>{{ data.status }}</td>
-          <td>
-            <button cButton color="primary" (click)="toggleStatus(data)">
-              {{ data.status === "Active" ? "Block" : "Unblock" }}
-            </button>
-          </td>
-        </tr>
+        @for (data of this.users; track data; let i = $index) {
+          <tr>
+            <td>{{ data.username }}</td>
+            <td>{{ data.name }}</td>
+            <td>{{ data.status }}</td>
+            <td>
+              <button cButton color="primary" (click)="toggleStatus(data)">
+                {{ data.status === "Active" ? "Block" : "Unblock" }}
+              </button>
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </c-card-body>
@@ -51,56 +53,56 @@
           name="name"
           type="text"
           [(ngModel)]="admin.name"
-        />
-      </c-col>
-      <c-col [md]="12">
-        <label cLabel for="inputUsername">Username</label>
-        <input
-          cFormControl
-          id="inputUsername"
-          name="username"
-          type="text"
-          [(ngModel)]="admin.username"
-        />
-      </c-col>
-      <c-col [md]="12">
-        <label cLabel for="inputLocation">Location</label>
-        <input
-          cFormControl
-          id="inputLocation"
-          name="address"
-          type="text"
-          [(ngModel)]="admin.address"
-        />
-      </c-col>
-      <c-col [md]="12">
-        <label cLabel for="inputPassword">Password</label>
-        <input
-          cFormControl
-          id="inputPassword"
-          name="password"
-          type="password"
-          [(ngModel)]="admin.password"
-        />
-      </c-col>
-    </form>
-  </c-modal-body>
-  <c-modal-footer>
-    <button
-      [cModalToggle]="scrollingLongContentModal.id"
-      cButton
-      color="secondary"
-    >
-      Cancel
-    </button>
-    <button
-      [cModalToggle]="scrollingLongContentModal.id"
-      cButton
-      color="primary"
-      type="submit"
-      (click)="addAdmin()"
-    >
-      Save
-    </button>
-  </c-modal-footer>
-</c-modal>
+          />
+        </c-col>
+        <c-col [md]="12">
+          <label cLabel for="inputUsername">Username</label>
+          <input
+            cFormControl
+            id="inputUsername"
+            name="username"
+            type="text"
+            [(ngModel)]="admin.username"
+            />
+          </c-col>
+          <c-col [md]="12">
+            <label cLabel for="inputLocation">Location</label>
+            <input
+              cFormControl
+              id="inputLocation"
+              name="address"
+              type="text"
+              [(ngModel)]="admin.address"
+              />
+            </c-col>
+            <c-col [md]="12">
+              <label cLabel for="inputPassword">Password</label>
+              <input
+                cFormControl
+                id="inputPassword"
+                name="password"
+                type="password"
+                [(ngModel)]="admin.password"
+                />
+              </c-col>
+            </form>
+          </c-modal-body>
+          <c-modal-footer>
+            <button
+              [cModalToggle]="scrollingLongContentModal.id"
+              cButton
+              color="secondary"
+              >
+              Cancel
+            </button>
+            <button
+              [cModalToggle]="scrollingLongContentModal.id"
+              cButton
+              color="primary"
+              type="submit"
+              (click)="addAdmin()"
+              >
+              Save
+            </button>
+          </c-modal-footer>
+        </c-modal>

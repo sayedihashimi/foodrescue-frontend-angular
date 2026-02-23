@@ -4,7 +4,8 @@ import { User } from '../../dtos/User';
 import { NewUser } from '../../dtos/NewUser';
 
 @Component({
-  templateUrl: 'donations.component.html',
+    templateUrl: 'donations.component.html',
+    standalone: false
 })
 export class DonationsComponent implements OnInit {
   constructor(private usersService: UsersService) {}

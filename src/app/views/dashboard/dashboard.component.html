@@ -13,7 +13,7 @@
           value="{{
             this.donationSummary && this.donationSummary.totalDonation
           }}"
-        >
+          >
         </c-widget-stat-c>
       </c-col>
       <c-col xl="6">
@@ -25,10 +25,10 @@
           value="{{
             this.donationSummary && this.donationSummary.individualsFed
           }}"
-        >
+          >
         </c-widget-stat-c>
       </c-col>
-      
+
     </c-row>
   </c-card-body>
 </c-card>
@@ -47,15 +47,15 @@
             </tr>
           </thead>
           <tbody>
-            <tr
-              *ngFor="
-                let data of this.marketplaceSummary?.topSellers;
-                let i = index
-              "
-            >
-              <td>{{ data.name ?? "Unknown Seller" }}</td>
-              <td>{{ data.amount }}</td>
-            </tr>
+            @for (
+              data of this.marketplaceSummary?.topSellers; track
+              data; let i = $index) {
+              <tr
+                >
+                <td>{{ data.name ?? "Unknown Seller" }}</td>
+                <td>{{ data.amount }}</td>
+              </tr>
+            }
           </tbody>
         </table>
       </c-card-body>
@@ -76,15 +76,15 @@
             </tr>
           </thead>
           <tbody>
-            <tr
-              *ngFor="
-                let data of this.marketplaceSummary?.topProducts;
-                let i = index
-              "
-            >
-              <td>{{ data.productName ?? "Unknown Product" }}</td>
-              <td>{{ data.amount }}</td>
-            </tr>
+            @for (
+              data of this.marketplaceSummary?.topProducts; track
+              data; let i = $index) {
+              <tr
+                >
+                <td>{{ data.productName ?? "Unknown Product" }}</td>
+                <td>{{ data.amount }}</td>
+              </tr>
+            }
           </tbody>
         </table>
       </c-card-body>

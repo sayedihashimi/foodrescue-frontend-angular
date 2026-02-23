@@ -3,7 +3,8 @@ import { ReportsService } from 'src/app/services/reports.service';
 import { ISalesSummary } from 'src/app/dtos/ISalesSummary';
 
 @Component({
-  templateUrl: 'sales-summary.component.html',
+    templateUrl: 'sales-summary.component.html',
+    standalone: false
 })
 export class SalesSummaryComponent implements OnInit {
   constructor(private reportsService: ReportsService) {}

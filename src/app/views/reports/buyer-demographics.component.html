@@ -11,7 +11,7 @@
           color="info"
           inverse
           value="{{ this.totalBuyers }}"
-        >
+          >
         </c-widget-stat-c>
       </c-col>
     </c-row>
@@ -25,10 +25,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let data of this.buyerDemographics; let i = index">
-            <td>{{ data.location }}</td>
-            <td>{{ data.buyerCount }}</td>
-          </tr>
+          @for (data of this.buyerDemographics; track data; let i = $index) {
+            <tr>
+              <td>{{ data.location }}</td>
+              <td>{{ data.buyerCount }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </c-row>

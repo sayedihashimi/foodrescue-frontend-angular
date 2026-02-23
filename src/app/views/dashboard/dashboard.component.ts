@@ -5,8 +5,9 @@ import { IMarketplaceSummary } from '../../dtos/IMarketplaceSummary';
 import { IDonationSummary } from '../../dtos/IDonationSummary';
 
 @Component({
-  templateUrl: 'dashboard.component.html',
-  styleUrls: ['dashboard.component.scss'],
+    templateUrl: 'dashboard.component.html',
+    styleUrls: ['dashboard.component.scss'],
+    standalone: false
 })
 export class DashboardComponent {
   constructor(private dashboardService: DashboardService) {}

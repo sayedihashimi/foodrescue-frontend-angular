@@ -26,7 +26,7 @@ function Require-Command([string]$name) {
 
 function Exec([string]$cmd) {
   Write-Host "`n$cmd" -ForegroundColor Cyan
-  & pwsh -NoProfile -Command $cmd
+  Invoke-Expression $cmd
   if ($LASTEXITCODE -ne 0) { throw "Command failed with exit code $($LASTEXITCODE): $cmd" }
 }
 
@@ -112,7 +112,7 @@ for ($m = $startMajor + 1; $m -le $TargetMajor; $m++) {
   Install-Deps
 
   # Update CLI + core to next major
-  Exec "npx ng update @angular/cli@^$m @angular/core@^$m --allow-dirty"
+  Exec "npx ng update @angular/cli@^$m @angular/core@^$m --allow-dirty --force"
 
   if ($IncludeMaterial) {
     # Update Material to match (safe if not installed; ng update will error if missing)

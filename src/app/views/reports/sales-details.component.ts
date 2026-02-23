@@ -7,7 +7,8 @@ import { ISalesHistory } from '../../dtos/ISalesHistory';
 import { IPriceRange } from 'src/app/dtos/IPriceRange';
 
 @Component({
-  templateUrl: 'sales-details.component.html',
+    templateUrl: 'sales-details.component.html',
+    standalone: false
 })
 export class SalesDetailsComponent implements OnInit {
   constructor(private reportsService: ReportsService) {}
