@@ -69,7 +69,7 @@ function Remove-NodeArtifacts() {
 
 function Install-Deps() {
   Require-Command npm
-  Exec "npm install"
+  Exec "npm install --legacy-peer-deps"
 }
 
 function Run-Checks() {
