@@ -1,0 +1,1 @@
+{"version":3,"file":"ISalesHistory.js","sourceRoot":"","sources":["../../../../src/app/dtos/ISalesHistory.ts"],"names":[],"mappings":"AAAA,MAAM,OAAO,aAAa;IAA1B;QAEE,aAAQ,GAAW,CAAC,CAAC;QACrB,cAAS,GAAS,IAAI,IAAI,EAAE,CAAC;IAI/B,CAAC;IAHC,IAAI,kBAAkB;QACpB,OAAO,IAAI,CAAC,SAAS,CAAC,QAAQ,EAAE,CAAC;IACnC,CAAC;CACF"}

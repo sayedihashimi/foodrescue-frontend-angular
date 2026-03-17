@@ -7,8 +7,10 @@
       "@angular/localize"
     ],
     "paths": {
-      "@docs-components/*": ["./src/components/*"]
-    }
+      "@docs-components/*": ["./src/components/*"],
+      "*": ["./*"]
+    },
+    "rootDir": "./src"
   },
   "files": [
     "src/main.ts"
