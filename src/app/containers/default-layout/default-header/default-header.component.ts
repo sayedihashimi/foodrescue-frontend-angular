@@ -4,6 +4,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { ClassToggleService, HeaderComponent } from '@coreui/angular';
 
 @Component({
+  standalone: false,
   selector: 'app-default-header',
   templateUrl: './default-header.component.html',
 })

@@ -6,6 +6,7 @@ import { iconSubset } from './icons/icon-subset';
 import { Title } from '@angular/platform-browser';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   template: '<router-outlet></router-outlet>',
 })

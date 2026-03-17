@@ -7,6 +7,7 @@ import { ISalesHistory } from '../../dtos/ISalesHistory';
 import { IPriceRange } from 'src/app/dtos/IPriceRange';
 
 @Component({
+  standalone: false,
   templateUrl: 'sales-details.component.html',
 })
 export class SalesDetailsComponent implements OnInit {

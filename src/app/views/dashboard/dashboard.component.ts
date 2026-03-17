@@ -5,6 +5,7 @@ import { IMarketplaceSummary } from '../../dtos/IMarketplaceSummary';
 import { IDonationSummary } from '../../dtos/IDonationSummary';
 
 @Component({
+  standalone: false,
   templateUrl: 'dashboard.component.html',
   styleUrls: ['dashboard.component.scss'],
 })

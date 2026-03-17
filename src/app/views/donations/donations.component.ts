@@ -4,6 +4,7 @@ import { User } from '../../dtos/User';
 import { NewUser } from '../../dtos/NewUser';
 
 @Component({
+  standalone: false,
   templateUrl: 'donations.component.html',
 })
 export class DonationsComponent implements OnInit {
