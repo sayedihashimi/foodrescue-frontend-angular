@@ -48,14 +48,13 @@
     "@angular/localize": "^21.2.4",
     "@types/jasmine": "^6.0.0",
     "@types/node": "^25.5.0",
-    "@typescript/native-preview": "^7.0.0-dev.20260317.1",
     "jasmine-core": "~6.1.0",
     "karma": "~6.4.4",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.1",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.2.0",
-    "typescript": "^6.0.0-dev.20260317"
+    "typescript": "5.9"
   },
   "engines": {
     "node": "^16.14.0 || ^18.10.0",
